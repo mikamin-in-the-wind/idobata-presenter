@@ -240,10 +240,21 @@ function applySettings() {
   buildTrayMenu();
 }
 
+/** 帯をもう一度出す。macOS では隠すと「最前面・全画面の上・全スペース」の指定が外れることがあるので、出すたびにかけ直す。 */
+function showStrip() {
+  if (!win) return;
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  win.setIgnoreMouseEvents(true, { forward: true });
+  place();
+  win.showInactive(); // スライド側からフォーカスを奪わない
+  win.moveTop();
+}
+
 function toggleVisible() {
   if (!win) return;
   if (win.isVisible()) win.hide();
-  else win.showInactive(); // スライド側からフォーカスを奪わない
+  else showStrip();
   buildTrayMenu();
 }
 

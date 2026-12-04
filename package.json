@@ -1,6 +1,6 @@
 {
   "name": "idobata-presenter",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "井戸端会議のプレゼン用アプリ。プレゼン画面の下端にキャラクターの帯を重ね、参加用の QR コードを表示します。",
   "main": "main.cjs",
