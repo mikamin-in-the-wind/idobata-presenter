@@ -18,7 +18,7 @@ jobs:
         run: |
           gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
-            --notes "Mac（Intel / Apple シリコン両対応）は .dmg、Windows は .exe をダウンロードしてください。署名していないアプリなので、はじめて開くときの手順は README を見てください。"
+            --notes "Mac は Apple シリコン（M1 以降）なら arm64、Intel なら x64 の .dmg、Windows は .exe をダウンロードしてください。署名していないアプリなので、はじめて開くときの手順は README を見てください。"
 
   build:
     needs: release

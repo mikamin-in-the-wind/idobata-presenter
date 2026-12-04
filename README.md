@@ -11,7 +11,10 @@
 
 [Releases](https://github.com/mikamin-in-the-wind/idobata-presenter/releases/latest) から入手してください。
 
-- Mac（Intel / Apple シリコン両対応）: `idobata-presenter-<版>-mac-universal.dmg`
+- Mac（Apple シリコン。M1 以降）: `idobata-presenter-<版>-mac-arm64.dmg`
+- Mac（Intel）: `idobata-presenter-<版>-mac-x64.dmg`
+
+  どちらか分からないときは、アップルメニュー →「この Mac について」の「チップ」を見てください。「Apple M…」なら arm64、「Intel」なら x64 です。
 - Windows: `idobata-presenter-<版>-win-x64.exe`
 
 ### はじめて開くとき（署名していないアプリです）
