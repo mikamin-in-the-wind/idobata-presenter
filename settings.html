@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'" />
+    <title>井戸端会議 overlay の設定</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; font-size: 14px; }
+      h1 { font-size: 16px; margin: 0 0 16px; }
+      label { display: block; margin-bottom: 14px; }
+      label span { display: block; font-weight: 600; margin-bottom: 4px; }
+      small { display: block; opacity: 0.7; margin-top: 3px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      label.row span { margin: 0; }
+      .row input[type='checkbox'] { width: auto; }
+      .row > label { flex: 1; }
+      button { font: inherit; padding: 8px 18px; }
+      #err { color: #c0392b; min-height: 1.2em; }
+    </style>
+  </head>
+  <body>
+    <h1>井戸端会議 overlay の設定</h1>
+    <form id="f">
+      <label>
+        <span>サーバーの URL</span>
+        <input name="server" placeholder="https://…" required />
+        <small>チャット画面を開いている URL（末尾の / は不要）</small>
+      </label>
+      <label>
+        <span>合言葉</span>
+        <input name="key" type="password" autocomplete="off" />
+        <div class="row"><input id="show" type="checkbox" /><small>表示する</small></div>
+        <small>チャット画面でステージに入るときと同じ合言葉（4〜64 文字）</small>
+      </label>
+      <label>
+        <span>床</span>
+        <select name="floor"></select>
+      </label>
+      <label>
+        <span>帯の高さ（px）</span>
+        <input name="height" type="number" min="120" max="600" step="10" />
+      </label>
+      <label>
+        <span>出すディスプレイ</span>
+        <select name="display"></select>
+      </label>
+      <div class="row">
+        <label>
+          <span>QRコードの大きさ</span>
+          <select name="qrSize">
+            <option value="small">小</option>
+            <option value="medium" selected>中</option>
+            <option value="large">大</option>
+          </select>
+        </label>
+        <label>
+          <span>QRコードの位置</span>
+          <select name="qrPos">
+            <option value="tr">右上</option>
+            <option value="tl">左上</option>
+            <option value="br">右下</option>
+            <option value="bl">左下</option>
+          </select>
+        </label>
+      </div>
+      <label class="row">
+        <input name="avoidBars" type="checkbox" />
+        <span>Dock・タスクバーを避けて置く</span>
+      </label>
+      <small>オフにすると画面の下端ぴったりに置く（スライドショー向け。Dock やタスクバーは帯の下に隠れる）。<br />
+        帯を隠す・出す: Cmd+Alt+B（Windows は Ctrl+Alt+B）、または帯の右下にマウスを近づけると出る ⚙<br />
+        QRコードを出す・隠す: Cmd+Alt+Q（Windows は Ctrl+Alt+Q）</small>
+      <p id="err"></p>
+      <button type="submit">保存して反映</button>
+    </form>
+    <script>
+      const f = document.getElementById('f');
+      const err = document.getElementById('err');
+      document.getElementById('show').onchange = (e) => (f.key.type = e.target.checked ? 'text' : 'password');
+      window.overlaySettings.get().then(({ settings, floors, displays }) => {
+        f.floor.replaceChildren(...floors.map(([id, label]) => new Option(label, id)));
+        f.display.replaceChildren(
+          new Option('自動（外部ディスプレイがあればそちら）', 'auto'),
+          ...displays.map((d) => new Option(d.label, d.id)),
+        );
+        for (const k of ['server', 'key', 'floor', 'height', 'qrSize', 'qrPos']) f[k].value = settings[k];
+        f.display.value = displays.some((d) => d.id === settings.display) ? settings.display : 'auto';
+        f.avoidBars.checked = settings.avoidBars !== false;
+      });
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        const key = f.key.value.normalize('NFKC').trim();
+        if (key && (key.length < 4 || key.length > 64)) return (err.textContent = '合言葉は 4〜64 文字にしてください');
+        try {
+          new URL(f.server.value);
+        } catch {
+          return (err.textContent = 'サーバーの URL が正しくありません');
+        }
+        window.overlaySettings.save({
+          server: f.server.value,
+          key,
+          floor: f.floor.value,
+          height: f.height.value,
+          display: f.display.value,
+          avoidBars: f.avoidBars.checked,
+          qrSize: f.qrSize.value,
+          qrPos: f.qrPos.value,
+        });
+      };
+    </script>
+  </body>
+</html>

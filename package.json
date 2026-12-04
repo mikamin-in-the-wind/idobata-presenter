@@ -1,0 +1,61 @@
+{
+  "name": "idobata-presenter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "井戸端会議のプレゼン用アプリ。プレゼン画面の下端にキャラクターの帯を重ね、参加用の QR コードを表示します。",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "productName": "Idobata Presenter",
+  "author": "Pleasure Lab",
+  "homepage": "https://github.com/mikamin-in-the-wind/idobata-presenter",
+  "build": {
+    "appId": "com.pleasurelab.idobata.presenter",
+    "productName": "Idobata Presenter",
+    "artifactName": "idobata-presenter-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "overlay-preload.cjs",
+      "settings.html",
+      "qr.html",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
