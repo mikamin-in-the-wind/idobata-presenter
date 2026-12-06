@@ -1,0 +1,9 @@
+{
+  "identifier": "overlay-menu",
+  "local": false,
+  "remote": {
+    "urls": ["https://idobata.pleasure-lab.workers.dev/*", "http://localhost:5173/*"]
+  },
+  "windows": ["overlay"],
+  "permissions": ["allow-open-overlay-menu"]
+}

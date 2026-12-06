@@ -1,0 +1,11 @@
+[[permission]]
+identifier = "allow-get-settings"
+commands.allow = ["get_settings"]
+
+[[permission]]
+identifier = "allow-save-settings"
+commands.allow = ["save_settings"]
+
+[[permission]]
+identifier = "allow-open-overlay-menu"
+commands.allow = ["open_overlay_menu"]

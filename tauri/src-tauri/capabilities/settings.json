@@ -1,0 +1,6 @@
+{
+  "identifier": "settings",
+  "local": true,
+  "windows": ["settings"],
+  "permissions": ["allow-get-settings", "allow-save-settings"]
+}
