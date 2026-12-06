@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; script-src 'self'; style-src 'unsafe-inline'"
+    />
+    <title>井戸端会議に参加</title>
+    <style>
+      body {
+        --qr-width: 220px;
+        margin: 0;
+        color: #222;
+        font: 14px system-ui, sans-serif;
+        text-align: center;
+      }
+      main {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+        padding: 20px;
+        border-radius: 16px;
+        background: #fff;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      p,
+      #qr {
+        align-self: center;
+        margin: 0;
+      }
+      #image {
+        width: var(--qr-width);
+        height: var(--qr-width);
+        image-rendering: pixelated;
+      }
+      body[data-size='medium'] {
+        --qr-width: 160px;
+        font-size: 12px;
+      }
+      [data-size='medium'] main { padding: 16px; }
+      [data-size='medium'] h1 { font-size: 16px; }
+      body[data-size='small'] {
+        --qr-width: 120px;
+        font-size: 12px;
+      }
+      [data-size='small'] main {
+        grid-template-rows: 1fr;
+        place-items: center;
+        padding: 6px;
+      }
+      [data-size='small'] h1,
+      [data-size='small'] #qr p { display: none; }
+      [data-size='small'] #image { display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>井戸端会議に参加</h1>
+      <div id="qr" hidden>
+        <img id="image" alt="参加用のQRコード" />
+        <p>スマホで読みとってね</p>
+      </div>
+      <p id="message">合言葉が未設定です（設定画面で入れてね）</p>
+    </main>
+    <script src="qr.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'" />
+    <title>井戸端会議 overlay の設定</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; font-size: 14px; }
+      h1 { font-size: 16px; margin: 0 0 16px; }
+      label { display: block; margin-bottom: 14px; }
+      label span { display: block; font-weight: 600; margin-bottom: 4px; }
+      small { display: block; opacity: 0.7; margin-top: 3px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      label.row span { margin: 0; }
+      .row input[type='checkbox'] { width: auto; }
+      .row > label { flex: 1; }
+      button { font: inherit; padding: 8px 18px; }
+      .key-field, label:has(#show) { margin-bottom: 2px; }
+      .key-help { margin-bottom: 14px; }
+      #err { color: #c0392b; min-height: 1.2em; }
+    </style>
+  </head>
+  <body>
+    <h1>井戸端会議 overlay の設定</h1>
+    <form id="f">
+      <label>
+        <span>サーバーの URL</span>
+        <input name="server" placeholder="https://…" required />
+        <small>チャット画面を開いている URL（末尾の / は不要）</small>
+      </label>
+      <label class="key-field">
+        <span>合言葉</span>
+        <input name="key" type="password" autocomplete="off" />
+      </label>
+      <label class="row"><input id="show" type="checkbox" /><small>表示する</small></label>
+      <small class="key-help">チャット画面でステージに入るときと同じ合言葉（4〜64 文字）</small>
+      <label>
+        <span>床</span>
+        <select name="floor"></select>
+      </label>
+      <label>
+        <span>帯の高さ（px）</span>
+        <input name="height" type="number" min="120" max="600" step="1" />
+      </label>
+      <label>
+        <span>出すディスプレイ</span>
+        <select name="display"></select>
+      </label>
+      <div class="row">
+        <label>
+          <span>QRコードの大きさ</span>
+          <select name="qrSize">
+            <option value="small">小</option>
+            <option value="medium" selected>中</option>
+            <option value="large">大</option>
+          </select>
+        </label>
+        <label>
+          <span>QRコードの位置</span>
+          <select name="qrPos">
+            <option value="tr">右上</option>
+            <option value="tl">左上</option>
+            <option value="br">右下</option>
+            <option value="bl">左下</option>
+          </select>
+        </label>
+      </div>
+      <label class="row">
+        <input name="avoidBars" type="checkbox" />
+        <span>Dock・タスクバーを避けて置く</span>
+      </label>
+      <small>オフにすると画面の下端ぴったりに置く（スライドショー向け。Dock やタスクバーは帯の下に隠れる）。<br />
+        帯を隠す・出す: Cmd+Alt+B（Windows は Ctrl+Alt+B）、または帯の右下にマウスを近づけると出る ⚙<br />
+        QRコードを出す・隠す: Cmd+Alt+Q（Windows は Ctrl+Alt+Q）</small>
+      <p id="err" role="alert"></p>
+      <button type="submit" disabled>保存して反映</button>
+    </form>
+    <script src="settings.js"></script>
+  </body>
+</html>
